@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dena's Cookiea - Delicious Cookies E-Commerce</title>
+    <link rel="stylesheet" href="styles.css">
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5dc; 
+    color: #7a3300; 
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #a04300; 
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo img {
+    border-radius: 50%; /* Make logo circular like a cookie */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+   width: 65px;
+   height: 65px;
+   object-fit: contain;
+   background: none;
+}
+
+
+.logo-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+}
+
+.search-bar input {
+    padding: 5px;
+    border-radius: 20px; 
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#hero {
+    min-height: 100vh;              
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 100px 20px;
+    background-image: url('image/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: rgb(100, 0, 0);
+}
+
+#products {
+    background-color: #fdebd0;
+}
+
+#testimonials {
+    background-color: #fdebd0;
+}
+
+
+.hero-desc {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hero-desc p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: #2b0c0c; /* lebih kontras */
+}
+
+.cta {
+    background-color: #a01800; /* Tomato red for CTA */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 280px));
+    gap: 25px;
+    padding: 20px;
+    justify-content: center;
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.product {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 100%;
+}
+
+.price {
+    font-weight: bold;
+    color: #5c0106;
+    margin: 5px 0 10px;
+    font-size: 16px;
+}
+
+
+#success-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+}
+
+.success-box {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  width: 300px;
+}
+
+.success-box h3 {
+  color: #743000;
+}
+
+.success-box button {
+  margin-top: 15px;
+  background-color: #a04300;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+#checkout-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 300;
+}
+
+#checkout-modal input,
+#checkout-modal textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+
+
+.testimonial {
+    background-color: #fffacd; /* Lemon chiffon */
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.cart {
+  position: relative;
+  font-size: 22px;
+  cursor: pointer;
+  color: white;
+}
+
+#cart-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background-color: rgba(153, 5, 5, 0.151);
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+#cart-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.cart-box {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+}
+
+footer {
+    background-color:  #743000; /* Brown like chocolate */
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.subscriber form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.chat-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 55px;
+    height: 55px;
+    background-color: #eb8f18;
+    color: white;
+    font-size: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.chat-widget {
+    position: fixed;
+    bottom: 90px;
+    right: 25px;
+    width: 320px;
+    height: 420px;         
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-body {
+    flex: 1;              
+    padding: 10px;
+    overflow-y: auto;       
+}
+
+
+.admin-msg {
+    background-color: #f5f5dc;
+    color: #bd601e;     
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+
+.chat-header {
+    background-color: #9c4c13;
+    color: white;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.chat-body {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-owner {
+    background-color: #f5f5dc;
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.user-msg {
+    align-self: flex-end;
+    background-color: #a04300;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 12px 12px 0 12px;
+    max-width: 75%;
+}
+
+.admin-msg {
+    align-self: flex-start;
+    background-color: #f5f5dc;
+    color: #7a3300;
+    padding: 8px 12px;
+    border-radius: 12px 12px 12px 0;
+    max-width: 75%;
+}
+
+
+.chat-footer {
+    display: flex;
+    border-top: 1px solid #ddd;
+}
+
+.chat-footer input {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    outline: none;
+}
+
+.chat-footer button {
+    background-color: #863800;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    cursor: pointer;
+}
+
+.user-msg {
+    background-color: #a04300;
+    color: white;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    text-align: right;
+}
+
+
+/* ===============================
+   HOVER EFFECT SEMUA BUTTON
+================================ */
+button {
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.08); /* efek ngembang */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* =========================
+   EFFECT HOVER PRODUCT CARD
+========================= */
+.product {
+    transition: all 0.3s ease;
+}
+
+.product:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* ===============================
+   HOVER EFFECT MENU NAVBAR
+================================ */
+nav a {
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    transform: scale(1.1);
+    text-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+/* ===============================
+   HOVER EFFECT ICON CART
+================================ */
+.cart {
+    transition: all 0.3s ease;
+}
+
+.cart:hover {
+    transform: scale(1.15);
+    text-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+
+.chat-button {
+    transition: all 0.3s ease;
+}
+
+.chat-button:hover {
+    transform: scale(1.15);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+
+.success-box button,
+.cart-box button {
+    transition: all 0.3s ease;
+}
+
+.success-box button:hover,
+.cart-box button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.contact-info {
+    max-width: 700px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+    gap: 20px;
+    text-align: left;
+}
+
+
+.contact-info p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    margin: 15px 0;
+    color: #5c0106;
+}
+
+.contact-icon {
+    width: 28px;
+    height: 28px;
+}
+
+@media (max-width: 600px) {
+    .contact-info {
+        grid-template-columns: 1fr; 
+    }
+}
+
+
+
+
+</style>
+</head>
+<body>
+    <header>
+      <div class="logo">
+    <img src="image/logo.jpg" alt="Dena's Cookies Logo" class="logo-img">
+    <span class="logo-text">Dena’s Cookies</span>
+</div>
+
+
+        <div class="search-bar">
+         <input type="text" id="searchInput" placeholder="Search cookies..." onkeyup="searchProduct()">
+        <div class="cart" onclick="openCart()">
+  🛒 <span id="cart-count">0</span>
+</div>
+        </div>
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#products">Products</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+  <div id="cart-modal">
+  <div class="cart-box">
+    <h3>Shopping Cart</h3>
+    <p>Total Items: <span id="total-items">0</span></p>
+    <p>Total Price: Rp <span id="total-price">0</span></p>
+    <button onclick="checkout()">Pay</button>
+    <button onclick="closeCart()">Close</button>
+  </div>
+</div>
+
+<div id="checkout-modal">
+  <div class="cart-box">
+    <h3>Checkout</h3>
+
+    <form id="checkoutForm">
+      <input type="text" id="fullName" placeholder="Full Name">
+      <input type="tel" id="phone" placeholder="Phone Number">
+      <input type="text" id="city" placeholder="City">
+      <textarea id="address" placeholder="Full Address"></textarea>
+      <input type="text" id="postal" placeholder="Postal Code">
+
+      <button type="button" onclick="processPayment()">Pay Now</button>
+      <button type="button" onclick="closeCheckout()">Cancel</button>
+    </form>
+
+  </div>
+</div>
+
+
+    <div id="success-modal">
+  <div class="success-box">
+    <h3>🎉 Payment Successful</h3>
+    <p>Thank you for your purchase!</p>
+    <button onclick="closeSuccess()">OK</button>
+  </div>
+</div>
+
+    <section id="hero">
+        <h1>Dena's Cookies</h1>
+        <div class="hero-desc">
+  <p>
+    Dena’s Cookies is a homemade cookie brand that brings you freshly baked cookies
+    made with high-quality ingredients and lots of love. Every cookie is carefully
+    crafted to deliver the perfect balance of sweetness, softness, and rich flavor
+    in every bite.
+  </p>
+
+  <p>
+    We offer a wide variety of flavors, from classic favorites like chocolate chip
+    and vanilla to unique options such as matcha, red velvet, and Biscoff butter cookies.
+    Each batch is baked fresh daily to ensure the best taste and texture.
+  </p>
+
+  <p>
+    Whether you are looking for a sweet snack, a gift for loved ones, or cookies to
+    brighten your day, Dena’s Cookies is the perfect choice for every occasion.
+  </p>
+</div>
+
+       <button class="cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+  Shop Now
+</button>
+    </section>
+
+    <section id="products">
+        <h2>Our Products</h2>
+        <div class="product-list">
+            <div class="product">
+                <img src="image/chocolate.jpg" alt="Chocolate Chip Cookie">
+                <h3>Chocolate Chip Cookie</h3>
+                <p class="price">Rp 15.000</p>
+                <p>Classic cookies filled with premium chocolate chips that melt in every bite. Soft on the inside and crispy on the outside, perfect for any occasion.</p>
+              <button onclick="addToCart(15000)">Add to Cart</button>
+            </div>
+            <div class="product">
+                <img src="image/marshmallow.jpg" alt="Marshmallow Cookie">
+                <h3>Marshmallow Cookie</h3>
+                <p class="price">Rp 18.000</p>
+                <p>Soft cookies with melted marshmallows inside, delivering a sweet, gooey bite every time.</p>
+               <button onclick="addToCart(18000)">Add to Cart</button>
+            </div>
+            <div class="product">
+                <img src="image/matcha.jpg" alt="Matcha Cheese Cookie">
+                <h3>Matcha Cheese Cookie</h3>
+                <p class="price">Rp 18.000</p>
+                <p>Soft cookies made with high-quality matcha powder. A unique Japanese-style flavor that is smooth, aromatic, and not too bitter.</p>
+                <button onclick="addToCart(18000)">Add to Cart</button>
+            </div>
+            <div class="product">
+                <img src="image/oreo.jpg" alt="Oreo Cookie">
+                <h3>Oreo Cookie</h3>
+                <p class="price">Rp 18.000</p>
+                <p>Soft cookies packed with crushed Oreo pieces, offering a perfect balance of creamy vanilla and rich chocolate flavor in every bite.</p>
+               <button onclick="addToCart(18000)">Add to Cart</button>
+            </div>  
+             <div class="product">
+                <img src="image/red velvet.jpg" alt="Red Velvet Cookie">
+                <h3>Red Velvet Cookie</h3>
+                <p class="price">Rp 20.000</p>
+                <p>Smooth and soft red velvet cookies with a hint of cocoa and a rich, creamy taste. Beautiful in color, luxurious in flavor.</p>
+                <button onclick="addToCart(20000)">Add to Cart</button>
+            </div>
+            <div class="product">
+                <img src="image/biscoff.jpg" alt="Biscoff Butter Cookie">
+                <h3>Biscoff Butter Cookie</h3>
+                <p class="price">Rp 20.000</p>
+                <p>Biscoff Butter Cookies are soft, buttery cookies made with rich caramelized Biscoff spread.</p>
+                <button onclick="addToCart(20000)">Add to Cart</button>
+            </div>
+             <div class="product">
+                <img src="image/peanut.jpg" alt="Peanut Butter Cookies ">
+                <h3>Peanut Butter Cookies </h3>
+                <p class="price">Rp 20.000</p>
+                <p>Soft cookies with a creamy peanut butter flavor and a slightly nutty aroma. Sweet, savory, and perfectly balanced.</p>
+                <button onclick="addToCart(20000)">Add to Cart</button>
+            </div>
+             <div class="product">
+                <img src="image/double.jpg" alt="Double Chocolate Cookie">
+                <h3>Double Chocolate Cookie </h3>
+                <p class="price">Rp 18.000</p>
+                <p>Rich chocolate cookies made with cocoa powder and loaded with melted chocolate chunks. Perfect for true chocolate lovers.</p>
+                <button onclick="addToCart(18000)">Add to Cart</button>
+            </div>
+          
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2>Testimonials</h2>
+         <div class="testimonial">
+            <p>“Whenever Dena bakes cookies, our hangouts instantly become better. They’re fresh, rich in flavor, and always disappear fast!”- Tiffa Ghaitsaa ★★★★★</p>
+        </div>
+        <div class="testimonial">
+            <p>“The best cookies I’ve ever tasted. Soft, sweet, and perfectly baked.” - Fiana ★★★★★</p>
+        </div>
+        <div class="testimonial">
+            <p>"Best chocolate chip ever. Highly recommend!" - Jane ★★★★★</p>
+        </div>
+        <div class="testimonial">
+            <p>“These cookies are so delicious and fresh! I will definitely order again.” - Louis Patridge ★★★★★</p>
+        </div>
+        <div class="testimonial">
+            <p>“Affordable price with premium taste. Worth it!” - Natasya ★★★★★</p>
+        </div>
+         </div>
+
+    </section>
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <div class="contact-info">
+        <p>
+            <img src="image/wa.jpg" alt="WhatsApp" class="contact-icon">
+            <strong>WhatsApp:</strong> +62 857-3362-0776
+        </p>
+
+        <p>
+            <img src="image/ig.jpg" alt="Instagram" class="contact-icon">
+            <strong>Instagram:</strong> @denascookies.bakery
+        </p>
+
+        <p>
+            <img src="image/email.jpg" alt="Email" class="contact-icon">
+            <strong>Email:</strong> denascookies07@gmail.com
+        </p>
+
+        <p>
+            <img src="image/maps.jpg" alt="Location" class="contact-icon">
+            <strong>Address:</strong> Jl. Buah batu No. 25, Bandung
+        </p>
+    </div>
+</section>
+
+
+    <footer>
+        <div class="subscriber">
+            <h3>Subscribe for Updates</h3>
+            <form id="subscribe-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+       
+<div class="chat-widget">
+    <div class="chat-header">
+        Live Chat
+        <span onclick="toggleChat()">×</span>
+    </div>
+
+  <div class="chat-body" id="chatBody">
+    <p class="admin-msg">Hello there👋 How can we help you today?</p>
+</div>
+
+<div class="chat-footer">
+    <input type="text" id="chatInput" placeholder="Type your message...">
+    <button onclick="sendMessage()">Send</button>
+</div>
+    </div>
+</div>
+
+<div class="chat-button" onclick="toggleChat()">
+    💬
+</div>
+
+        <p>&copy; 2025 Dena's Cookies. All rights reserved.</p>
+    </footer>
+</body>
+
+<script>
+let cart = 0;
+let totalPrice = 0;
+
+function addToCart(price) {
+  cart++;
+  totalPrice += price;
+
+  document.getElementById("cart-count").innerText = cart;
+  document.getElementById("total-items").innerText = cart;
+  document.getElementById("total-price").innerText = totalPrice;
+}
+
+function openCart() {
+  document.getElementById("cart-modal").style.display = "flex";
+}
+
+function closeCart() {
+  document.getElementById("cart-modal").style.display = "none";
+}
+
+function checkout() {
+  if (cart === 0) {
+    alert("Keranjang masih kosong!");
+  } else {
+    document.getElementById("checkout-modal").style.display = "flex";
+    closeCart();
+  }
+}
+
+function closeCheckout() {
+  document.getElementById("checkout-modal").style.display = "none";
+}
+
+function processPayment() {
+  const name = document.getElementById("fullName").value;
+  const phone = document.getElementById("phone").value;
+  const city = document.getElementById("city").value;
+  const address = document.getElementById("address").value;
+  const postal = document.getElementById("postal").value;
+
+  if (!name || !phone || !city || !address || !postal) {
+    alert("Please complete all fields!");
+    return;
+  }
+
+  // RESET CART
+  cart = 0;
+  totalPrice = 0;
+  document.getElementById("cart-count").innerText = 0;
+  document.getElementById("total-items").innerText = 0;
+  document.getElementById("total-price").innerText = 0;
+
+  // RESET FORM
+  document.getElementById("checkoutForm").reset();
+
+  // TUTUP CHECKOUT → BUKA SUCCESS
+  document.getElementById("checkout-modal").style.display = "none";
+  document.getElementById("success-modal").style.display = "flex";
+}
+
+
+
+function closeSuccess() {
+  document.getElementById("success-modal").style.display = "none";
+
+  // RESET SEARCH
+  document.getElementById("searchInput").value = "";
+  let products = document.getElementsByClassName("product");
+  for (let i = 0; i < products.length; i++) {
+    products[i].style.display = "block";
+  }
+
+  // BALIK KE HOME
+  document.getElementById("hero")
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+
+function searchProduct() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let products = document.getElementsByClassName("product");
+  let found = false;
+
+  for (let i = 0; i < products.length; i++) {
+    let text = products[i].innerText.toLowerCase();
+
+    if (text.includes(input)) {
+      products[i].style.display = "block";
+      found = true;
+    } else {
+      products[i].style.display = "none";
+    }
+  }
+  if (found && input !== "") {
+    document.getElementById("products")
+      .scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+
+function sendMessage() {
+  const input = document.getElementById("chatInput");
+  const chatBody = document.getElementById("chatBody");
+
+  if (input.value.trim() === "") return;
+
+  // USER MESSAGE
+  const userMsg = document.createElement("div");
+  userMsg.className = "user-msg";
+  userMsg.innerText = input.value;
+  chatBody.appendChild(userMsg);
+
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  const userText = input.value;
+  input.value = "";
+
+  // BOT REPLY
+  setTimeout(() => {
+    const botMsg = document.createElement("div");
+    botMsg.className = "admin-msg";
+    botMsg.innerText = autoReply(userText);
+    chatBody.appendChild(botMsg);
+
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }, 600);
+}
+
+// AUTO REPLY LOGIC
+function autoReply(message) {
+  message = message.toLowerCase();
+
+  if (message.includes("price") || message.includes("harga")) {
+    return "Our cookies range from Rp 15.000 to Rp 20.000 🍪";
+  }
+  if (message.includes("open") || message.includes("jam")) {
+    return "We are open every day from 09.00 – 21.00 😊";
+  }
+  if (message.includes("delivery") || message.includes("kirim")) {
+    return "Yes! We provide delivery services 🚚";
+  }
+  return "Thank you for your message! Our admin will reply soon 💬";
+}
+
+// TOGGLE CHAT + AUTO SCROLL
+function toggleChat() {
+  const chatBox = document.querySelector(".chat-widget");
+  const chatBody = document.getElementById("chatBody");
+
+  if (chatBox.style.display === "none" || chatBox.style.display === "") {
+    chatBox.style.display = "flex";
+    chatBody.scrollTop = chatBody.scrollHeight;
+  } else {
+    chatBox.style.display = "none";
+  }
+}
+
+
+</script>
+</html>
